@@ -1,0 +1,61 @@
+:root {
+  --ground: #e9edf5;
+  --surface: #ffffff;
+  --ink: #1c2340;
+  --muted: #59617d;
+  --line: #ccd3e2;
+  --partner: #3d4fc4;
+  --me: #e8633a;
+  --error: #b3261e;
+
+  color: var(--ink);
+  background: var(--ground);
+  font:
+    1rem/1.5 'Avenir Next',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  border-radius: 0.7rem;
+}
+button {
+  border: 0;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+input {
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--me);
+  outline-offset: 2px;
+}
+.primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+.quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
