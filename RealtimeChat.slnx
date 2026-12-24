@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RealtimeChat.Api/RealtimeChat.Api.csproj" />
+    <Project Path="src/RealtimeChat.Application/RealtimeChat.Application.csproj" />
+    <Project Path="src/RealtimeChat.Domain/RealtimeChat.Domain.csproj" />
+    <Project Path="src/RealtimeChat.Infrastructure/RealtimeChat.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RealtimeChat.IntegrationTests/RealtimeChat.IntegrationTests.csproj" />
+    <Project Path="tests/RealtimeChat.UnitTests/RealtimeChat.UnitTests.csproj" />
+  </Folder>
+</Solution>
