@@ -1,0 +1,38 @@
+# For trying the app on your own machine. Development mode uses the sample signing key in
+# appsettings.Development.json, so do not deploy this file.
+services:
+  web:
+    build: web
+    ports: ["8080:8080"]
+    depends_on: [api]
+
+  api:
+    build:
+      context: .
+      dockerfile: src/RealtimeChat.Api/Dockerfile
+    deploy:
+      replicas: 2
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Trust the client address nginx passes on. The API itself is not reachable from outside.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      ConnectionStrings__Postgres: Host=postgres;Database=chat;Username=chat;Password=chat
+      ConnectionStrings__Redis: redis:6379
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: chat, POSTGRES_PASSWORD: chat, POSTGRES_DB: chat }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck: { test: "pg_isready -U chat", interval: 2s, retries: 20 }
+
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck: { test: "redis-cli ping", interval: 2s, retries: 20 }
+
+volumes:
+  postgres:
